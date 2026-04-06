@@ -1,0 +1,1 @@
+# TODO: Move react-app to GitHub\n\n- [ ] Install GitHub CLI (gh)\n- [ ] Authenticate gh\n- [ ] cd react-app && git init\n- [ ] git add . && git commit -m \"Initial commit\"\n- [ ] gh repo create react-app --private --source=. --remote=origin --push\n- [ ] Verify repo\n- [ ] Test app (npm run dev)
