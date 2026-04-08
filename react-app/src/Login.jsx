@@ -26,8 +26,7 @@ function  Login()
         }       
     }
 
-    return
-    (
+    return (
         <div className="container">
             <div className="input-group">
                 <input placeholder="UserName" value={userName} onChange={e=>setUserName(e.target.value)}/>
@@ -35,7 +34,7 @@ function  Login()
             <div className="input-group">
                 <input placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/>
             </div>
-                {error && <p className="error-text">{error}</p>}
+                {errors && <p className="error-text">{error}</p>}
                 <button onClick={handleLogin}>Login</button>
         </div>
     );

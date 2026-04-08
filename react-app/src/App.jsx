@@ -4,6 +4,7 @@ import EmployeeList from "./EmployeeList"
 import AddEmployee from "./AddEmployee"
 import EditEmployee from "./EditEmployee"
 import Login from "./Login"
+import ProtectedRoute from "./ProtectedRoute"
 
 
 function App() {
@@ -122,14 +123,14 @@ function App() {
       <h1> Employee Management</h1>
       <nav>
         <Link to="/">Home</Link>
-        <Link to="/Add">Add Employee</Link>
+        <Link to="/add">Add Employee</Link>
       </nav>
 
       <Routes>
-        <Route path="/" element={<EmployeeList />}/>
-        <Route path="/Add" element={<AddEmployee />}/>
-        <Route path="/Edit/:id" element={<EditEmployee/>}/>
-        <Route path="/Login" element={<Login/>}/>
+        <Route path="/" element={<ProtectedRoute><EmployeeList /></ProtectedRoute>}/>
+        <Route path="/add" element={<ProtectedRoute><AddEmployee /></ProtectedRoute>}/>
+        <Route path="/edit/:id" element={<ProtectedRoute><EditEmployee/></ProtectedRoute>}/>
+        <Route path="/login" element={<Login/>}/>
 x      </Routes>
     </div>
   )
