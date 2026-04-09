@@ -5,7 +5,7 @@ import api from "./api";
 function  Login()
 {
     const[userName, setUserName] = useState("");
-    const[password, setPassword] = useState("");
+    const[passWord, setPassword] = useState("");
     const[errors, setErrors]= useState("");
 
     const navigate = useNavigate();
@@ -14,15 +14,17 @@ function  Login()
     {
         try
         {
-            var result = await api.post("/Login", userName,password);
-
+            var result = await api.post("/login",null,
+        { 
+            params :
+            {userName:userName, passWord:passWord}
+        });
             var token = result.data;
-
             localStorage.setItem("token", token);
-
             navigate("/"); 
-        } catch (error) {
-            setError("Invalid UserName or Password");
+        } catch (errors) {
+            console.log(errors);
+            setErrors("Invalid UserName or Password");
         }       
     }
 
@@ -32,9 +34,9 @@ function  Login()
                 <input placeholder="UserName" value={userName} onChange={e=>setUserName(e.target.value)}/>
             </div>
             <div className="input-group">
-                <input placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/>
+                <input placeholder="Password" value={passWord} onChange={e=>setPassword(e.target.value)}/>
             </div>
-                {errors && <p className="error-text">{error}</p>}
+                {errors && <p className="error-text">{errors}</p>}
                 <button onClick={handleLogin}>Login</button>
         </div>
     );
